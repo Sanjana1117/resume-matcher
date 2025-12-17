@@ -37,3 +37,20 @@ def get_resume_by_id(resume_id: str) -> Optional[Resume]:
         if r.id == resume_id:
             return r
     return None
+
+def update_resume(resume_id: str, updates: dict) -> Optional[Resume]:
+    """
+    Update fields of a resume (manual override).
+    Only non-null fields are updated.
+    """
+    for resume in RESUMES:
+        if resume.id == resume_id:
+            for key, value in updates.items():
+                if value is not None and hasattr(resume, key):
+                    setattr(resume, key, value)
+
+            # mark as manually corrected
+            resume.manually_corrected = True
+            return resume
+
+    return None

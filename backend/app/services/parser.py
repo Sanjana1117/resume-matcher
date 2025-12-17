@@ -24,6 +24,7 @@ KNOWN_SKILLS = [
     "machine learning", "deep learning", "data science",
     "pandas", "numpy", "tensorflow", "pytorch", "scikit-learn",
     "html", "css", "django", "fastapi",
+    "docker", "aws"
 ]
 
 

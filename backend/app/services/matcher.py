@@ -1,27 +1,17 @@
 # backend/app/services/matcher.py
 
-"""
-Matching logic: convert resumes and job descriptions to embeddings
-and compute similarity scores using Sentence Transformers.
-"""
+from typing import List, Optional
+from sentence_transformers import SentenceTransformer, util
 
-from typing import List
+from ..models import Resume, MatchResult
+from app.services.parser import KNOWN_SKILLS
+from app.models import Resume, ResumeComparisonResult
 
-from sentence_transformers import SentenceTransformer, util  # embeddings + cosine similarity[web:47][web:60]
-from ..models import Resume, MatchResult, JobDescription
-
-
-# Load the Sentence Transformers model once when this module is imported.[web:47][web:60][web:56]
-# "all-MiniLM-L6-v2" is a small, fast model suitable for semantic similarity tasks.
+# Load embedding model once
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
 
 def build_resume_text(resume: Resume) -> str:
-    """
-    Build a single text string representing the resume for embedding.
-
-    Combines name, skills, education, and raw text.
-    """
     parts = []
 
     if resume.name:
@@ -36,18 +26,23 @@ def build_resume_text(resume: Resume) -> str:
     if resume.raw_text:
         parts.append(resume.raw_text)
 
-    # Join all parts with newlines to form the final text.
     return "\n".join(parts)
 
 
-def build_job_text(job: JobDescription) -> str:
-    """
-    Build a text representation of the job description for embedding.
-    """
-    title_part = job.title or ""
-    return title_part + "\n" + job.description
+# ---------- SKILL-BASED EXPLANATION ----------
 
-def match_resume_to_jd(resume_skills: list[str], jd_skills: list[str]):
+def extract_skills_from_jd(job_text: str) -> list[str]:
+    job_text = job_text.lower()
+    skills = []
+
+    for skill in KNOWN_SKILLS:
+        if skill in job_text:
+            skills.append(skill.title())
+
+    return sorted(set(skills))
+
+
+def explain_skill_match(resume_skills: list[str], jd_skills: list[str]):
     resume_set = set(s.lower() for s in resume_skills)
     jd_set = set(s.lower() for s in jd_skills)
 
@@ -58,50 +53,69 @@ def match_resume_to_jd(resume_skills: list[str], jd_skills: list[str]):
     score = int((len(matched) / max(len(jd_set), 1)) * 100)
 
     return {
-        "match_score": score,
+        "skill_score": score,
         "matched_skills": sorted(matched),
         "missing_skills": sorted(missing),
         "extra_skills": sorted(extra),
     }
+    
+    
+def compare_resumes(left: Resume, right: Resume) -> ResumeComparisonResult:
+    left_skills = set(s.lower() for s in (left.skills or []))
+    right_skills = set(s.lower() for s in (right.skills or []))
 
+    common = sorted(left_skills & right_skills)
+    left_only = sorted(left_skills - right_skills)
+    right_only = sorted(right_skills - left_skills)
 
-def compute_similarity(job: JobDescription, resumes: List[Resume]) -> List[MatchResult]:
-    """
-    Compute similarity scores between the given job description and a list of resumes.
+    exp_diff = None
+    if left.total_experience is not None and right.total_experience is not None:
+        exp_diff = round(left.total_experience - right.total_experience, 2)
 
-    Returns a list of MatchResult sorted by score (highest first).
-    """
+    return ResumeComparisonResult(
+        left_resume_id=left.id,
+        right_resume_id=right.id,
+        left_candidate_name=left.name,
+        right_candidate_name=right.name,
+        common_skills=common,
+        left_only_skills=left_only,
+        right_only_skills=right_only,
+        experience_diff=exp_diff,
+    )
+
+# ---------- MAIN MATCH FUNCTION ----------
+
+def compute_similarity(job: str, resumes: List[Resume]) -> List[MatchResult]:
     if not resumes:
         return []
 
-    # Convert job description to a single text string
-    jd_text = build_job_text(job)
+    # JD processing
+    jd_text = job
+    jd_skills = extract_skills_from_jd(jd_text)
 
-    # Encode job description and resume texts to embeddings.[web:47][web:60]
+    # Embeddings
     jd_embedding = model.encode(jd_text, convert_to_tensor=True)
     resume_texts = [build_resume_text(r) for r in resumes]
     resume_embeddings = model.encode(resume_texts, convert_to_tensor=True)
 
-    # Compute cosine similarity between JD and each resume.[web:47][web:56]
-    similarity_scores = util.cos_sim(jd_embedding, resume_embeddings)[0]  # shape: (num_resumes,)
+    similarity_scores = util.cos_sim(jd_embedding, resume_embeddings)[0]
 
     results: List[MatchResult] = []
-    for idx, resume in enumerate(resumes):
-        score = float(similarity_scores[idx])
 
-        # For now, just take the first few skills as "top skills" to highlight.
-        top_skills = resume.skills[:5] if resume.skills else []
+    for idx, resume in enumerate(resumes):
+        semantic_score = float(similarity_scores[idx]) * 100
+        explanation = explain_skill_match(resume.skills or [], jd_skills)
 
         results.append(
             MatchResult(
                 resume_id=resume.id,
-                name=resume.name,
-                email=resume.email,
-                score=score,
-                top_skills=top_skills,
+                candidate_name=resume.name,
+                match_score=int(semantic_score),
+                matched_skills=explanation["matched_skills"],
+                missing_skills=explanation["missing_skills"],
+                extra_skills=explanation["extra_skills"],
             )
         )
 
-    # Sort results by score in descending order
-    results.sort(key=lambda r: r.score, reverse=True)
+    results.sort(key=lambda r: r.match_score, reverse=True)
     return results

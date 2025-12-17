@@ -15,10 +15,10 @@ from typing import List
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from .models import UploadResponse, Resume, MatchRequest, MatchResult
-from .storage import add_resume, list_resumes, get_resume_by_id
+from .models import UploadResponse, Resume, MatchRequest, MatchResult, ResumeUpdateRequest, ResumeComparisonResult
+from .storage import add_resume, list_resumes, get_resume_by_id, update_resume
 from .services.parser import parse_resume_file, extraction_confidence
-from .services.matcher import compute_similarity
+from .services.matcher import compute_similarity, compare_resumes
 
 
 
@@ -108,6 +108,24 @@ async def get_resumes():
     Return all stored resumes.
     """
     return list_resumes()
+
+@app.put("/api/resumes/{resume_id}", response_model=Resume)
+async def update_resume_fields(resume_id: str, request: ResumeUpdateRequest):
+    resume = update_resume(resume_id, request.dict())
+    if not resume:
+        raise HTTPException(status_code=404, detail="Resume not found")
+    return resume
+
+
+@app.get("/api/resumes/compare", response_model=ResumeComparisonResult)
+async def compare_two_resumes(left_id: str, right_id: str):
+    left = get_resume_by_id(left_id)
+    right = get_resume_by_id(right_id)
+
+    if not left or not right:
+        raise HTTPException(status_code=404, detail="One or both resumes not found")
+
+    return compare_resumes(left, right)
 
 
 # -----------------------------
