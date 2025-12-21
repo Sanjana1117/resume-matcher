@@ -76,9 +76,7 @@ export function Upload() {
       console.error(err);
       setFiles((prev) =>
         prev.map((f) =>
-          f.name === file.name
-            ? { ...f, status: "error", progress: 0 }
-            : f
+          f.name === file.name ? { ...f, status: "error", progress: 0 } : f
         )
       );
     }
@@ -116,14 +114,14 @@ export function Upload() {
     <div className="relative min-h-full">
       {/* glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(192,132,252,0.25),_transparent_55%)]" />
-      
-      <div className="relative mx-auto max-w-6xl space-y-8 px-2 py-6 md:px-6 md:py-8">
+
+      <div className="relative mx-auto max-w-6xl space-y-6 px-3 py-4 sm:px-4 sm:py-6 md:px-6 md:py-8">
         {/* Header */}
         <header className="space-y-2">
-          <p className="text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
+          <p className="text-[11px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
             Upload & parse
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-50 md:text-4xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl md:text-4xl">
             AI‑powered resume ingestion
           </h1>
           <div className="mt-3 h-1.5 w-20 rounded-full bg-gradient-to-r from-sky-500 via-teal-400 to-emerald-400" />
@@ -136,17 +134,17 @@ export function Upload() {
         {/* Upload Area */}
         <Card className="rounded-2xl border border-purple-900/90 bg-[#050716]/95 shadow-[0_0_40px_rgba(192,132,252,0.35)]">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base text-slate-100">
+            <CardTitle className="flex items-center gap-2 text-sm text-slate-100 sm:text-base">
               <UploadIcon className="h-5 w-5 text-rose-300" />
               Upload documents
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div
-              className={`relative rounded-2xl border-2 border-dashed p-10 text-center transition-colors ${
+              className={`relative rounded-2xl border-2 border-dashed p-6 text-center transition-colors sm:p-8 lg:p-10 ${
                 isDragging
                   ? "border-rose-400 bg-rose-500/10"
-                  : "border-slate-700 hover:border-rose-400/70 bg-slate-950/70"
+                  : "border-slate-700 bg-slate-950/70 hover:border-rose-400/70"
               }`}
               onDragOver={(e) => {
                 e.preventDefault();
@@ -155,8 +153,8 @@ export function Upload() {
               onDragLeave={() => setIsDragging(false)}
               onDrop={handleDrop}
             >
-              <UploadIcon className="mx-auto mb-4 h-16 w-16 text-slate-400" />
-              <h3 className="mb-1 text-xl font-semibold text-slate-50">
+              <UploadIcon className="mx-auto mb-4 h-12 w-12 text-slate-400 sm:h-16 sm:w-16" />
+              <h3 className="mb-1 text-lg font-semibold text-slate-50 sm:text-xl">
                 Drag & drop PDF or DOCX resumes
               </h3>
               <p className="mb-6 text-sm text-slate-400">
@@ -183,13 +181,13 @@ export function Upload() {
         {/* Uploaded Files */}
         {files.length > 0 && (
           <section className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-slate-50">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
                 Processing status
               </h2>
               <Badge
                 variant="outline"
-                className="border-slate-600 bg-slate-900/70 text-xs text-slate-300"
+                className="self-start border-slate-600 bg-slate-900/70 text-xs text-slate-300"
               >
                 {files.length} file{files.length > 1 ? "s" : ""} uploaded
               </Badge>
@@ -205,8 +203,8 @@ export function Upload() {
                   transition={{ delay: index * 0.06 }}
                 >
                   <Card className="rounded-2xl border border-slate-700/80 bg-[#050716]/95">
-                    <CardContent className="space-y-4 p-6">
-                      <div className="flex items-start justify-between gap-4">
+                    <CardContent className="space-y-4 px-4 py-4 sm:p-6">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="flex gap-3">
                           <FileText className="h-6 w-6 text-slate-400" />
                           <div>
@@ -235,7 +233,7 @@ export function Upload() {
                         {file.status !== "completed" && (
                           <Badge
                             variant="outline"
-                            className="border-slate-600 bg-slate-900/70 text-xs text-slate-200"
+                            className="self-start border-slate-600 bg-slate-900/70 text-xs text-slate-200"
                           >
                             {file.progress}%
                           </Badge>
@@ -251,11 +249,11 @@ export function Upload() {
 
                       {file.status === "completed" && file.candidate && (
                         <div className="space-y-3 rounded-xl bg-slate-900/80 p-4 text-sm text-slate-200">
-                          <div className="flex items-center justify-between">
+                          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                             <h4 className="font-semibold">
                               Extracted candidate data
                             </h4>
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                               <ConfidenceBadge
                                 confidence={file.candidate.confidence}
                               />

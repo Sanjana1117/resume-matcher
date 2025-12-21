@@ -50,19 +50,19 @@ export function Matching() {
       {/* glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(192,132,252,0.25),_transparent_55%)]" />
 
-      <div className="relative mx-auto max-w-6xl space-y-8 px-2 py-6 md:px-6 md:py-8">
+      <div className="relative mx-auto max-w-6xl space-y-6 px-3 py-4 sm:px-4 sm:py-6 md:px-6 md:py-8">
         {/* Header */}
         <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
               Talent–Role Matching
             </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-50 md:text-4xl">
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl md:text-4xl">
               ML‑powered candidate ranking
             </h1>
             <div className="mt-3 h-1.5 w-20 rounded-full bg-gradient-to-r from-sky-500 via-teal-400 to-emerald-400" />
           </div>
-          <div className="flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 text-xs text-slate-400">
+          <div className="inline-flex items-center gap-2 self-start rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 text-[11px] text-slate-400 md:text-xs">
             <Target className="h-4 w-4 text-sky-300" />
             <span>Semantic similarity over parsed resumes</span>
           </div>
@@ -71,7 +71,7 @@ export function Matching() {
         {/* Job Description */}
         <Card className="rounded-2xl border border-slate-700/80 bg-[#050716]/95 shadow-[0_0_32px_rgba(15,23,42,0.85)]">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base text-slate-100">
+            <CardTitle className="flex items-center gap-2 text-sm text-slate-100 sm:text-base">
               <Target className="h-5 w-5 text-sky-300" />
               Job description
             </CardTitle>
@@ -81,15 +81,15 @@ export function Matching() {
               placeholder="Paste the role description, key responsibilities and required skills..."
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
-              className="min-h-[200px] rounded-xl border-slate-700 bg-slate-950/90 font-mono text-sm text-slate-100"
+              className="min-h-[180px] rounded-xl border-slate-700 bg-slate-950/90 font-mono text-sm text-slate-100"
             />
-            <div className="flex flex-col gap-3 items-start justify-between text-sm text-slate-400 md:flex-row md:items-center">
+            <div className="flex flex-col items-start gap-3 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
               <p>{jobDescription.length} characters</p>
               <Button
                 size="lg"
                 onClick={performMatching}
                 disabled={!jobDescription.trim() || isMatching}
-                className="rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 shadow-[0_0_30px_rgba(56,189,248,0.75)]"
+                className="w-full rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 shadow-[0_0_30px_rgba(56,189,248,0.75)] md:w-auto"
               >
                 {isMatching ? "Matching..." : "Match candidates"}
               </Button>
@@ -100,14 +100,14 @@ export function Matching() {
         {/* Progress */}
         {isMatching && (
           <Card className="rounded-2xl border border-slate-700/80 bg-[#050716]/95">
-            <CardContent className="space-y-3 p-6">
-              <div className="flex items-center justify-between">
+            <CardContent className="space-y-3 px-4 py-4 sm:p-6">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <p className="font-medium text-slate-100">
                   Running semantic similarity analysis…
                 </p>
                 <Badge
                   variant="outline"
-                  className="border-sky-400/50 bg-sky-500/10 text-[11px] uppercase tracking-wide text-sky-300"
+                  className="self-start border-sky-400/50 bg-sky-500/10 text-[11px] uppercase tracking-wide text-sky-300"
                 >
                   Processing
                 </Badge>
@@ -120,13 +120,13 @@ export function Matching() {
         {/* Results */}
         {matchResults.length > 0 && (
           <section className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-slate-50">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
                 Match results
               </h2>
               <Badge
                 variant="outline"
-                className="border-slate-600 bg-slate-900/70 text-xs text-slate-300"
+                className="self-start border-slate-600 bg-slate-900/70 text-xs text-slate-300"
               >
                 {matchResults.length} candidates ranked
               </Badge>
@@ -141,7 +141,7 @@ export function Matching() {
                   transition={{ delay: index * 0.07 }}
                 >
                   <Card className="rounded-2xl border border-slate-700/80 bg-[#050716]/95">
-                    <CardContent className="space-y-4 p-6">
+                    <CardContent className="space-y-4 px-4 py-4 sm:p-6">
                       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                         <div className="flex items-center gap-3">
                           <Badge
@@ -151,18 +151,18 @@ export function Matching() {
                             #{index + 1}
                           </Badge>
                           <div>
-                            <h3 className="text-lg font-semibold text-slate-50">
+                            <h3 className="text-base font-semibold text-slate-50 sm:text-lg">
                               {result.candidate_name || "Unknown candidate"}
                             </h3>
-                            <p className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                            <p className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
                               Ranked by semantic similarity
                             </p>
                           </div>
                         </div>
 
-                        <div className="text-right">
+                        <div className="text-left md:text-right">
                           <div
-                            className={`text-3xl font-bold ${scoreColor(
+                            className={`text-2xl font-bold sm:text-3xl ${scoreColor(
                               result.match_score
                             )}`}
                           >
@@ -225,9 +225,9 @@ export function Matching() {
         {/* Empty state */}
         {!isMatching && matchResults.length === 0 && jobDescription && (
           <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95">
-            <CardContent className="p-12 text-center">
-              <TrendingUp className="mx-auto mb-4 h-16 w-16 text-slate-500" />
-              <h3 className="mb-2 text-xl font-semibold text-slate-50">
+            <CardContent className="px-6 py-10 text-center sm:px-10 sm:py-12">
+              <TrendingUp className="mx-auto mb-4 h-14 w-14 text-slate-500 sm:h-16 sm:w-16" />
+              <h3 className="mb-2 text-lg font-semibold text-slate-50 sm:text-xl">
                 Ready to match
               </h3>
               <p className="text-sm text-slate-400">

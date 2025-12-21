@@ -46,7 +46,7 @@ export function Overview() {
   const ocrPercentage =
     totalResumes > 0 ? Math.round((ocrCount / totalResumes) * 100) : 0;
 
-  const avgMatchScore = totalResumes > 0 ? 72 : 0; // realistic baseline
+  const avgMatchScore = totalResumes > 0 ? 72 : 0;
   const lowConfidenceCount = Math.round(totalResumes * 0.15);
   const manualOverrides = 0;
 
@@ -55,25 +55,25 @@ export function Overview() {
       {/* soft glow background */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(192,132,252,0.25),_transparent_55%)]" />
 
-      <div className="relative mx-auto max-w-6xl space-y-8 px-2 py-6 md:px-6 md:py-8">
+      <div className="relative mx-auto max-w-6xl space-y-6 px-3 py-4 sm:px-4 sm:py-6 md:px-6 md:py-8">
         {/* Header */}
         <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
               System Overview
             </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-50 md:text-4xl">
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl md:text-4xl">
               Intelligent recruitment dashboard
             </h1>
-          <div className="mt-3 h-1.5 w-20 rounded-full bg-gradient-to-r from-sky-500 via-teal-400 to-emerald-400" />
+            <div className="mt-3 h-1.5 w-20 rounded-full bg-gradient-to-r from-sky-500 via-teal-400 to-emerald-400" />
           </div>
 
-          <div className="flex gap-3 text-xs text-slate-400">
+          <div className="flex flex-col gap-2 text-[11px] text-slate-400 sm:flex-row sm:items-center sm:gap-3 md:text-xs">
             <div className="flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-500/10 px-3 py-1">
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
               <span>Live database connected</span>
             </div>
-            <div className="hidden items-center gap-2 rounded-full border border-slate-700 bg-slate-900/60 px-3 py-1 md:flex">
+            <div className="hidden items-center gap-2 rounded-full border border-slate-700 bg-slate-900/60 px-3 py-1 sm:flex">
               <ScanEye className="h-3.5 w-3.5 text-purple-300" />
               <span>OCR fallback enabled</span>
             </div>
@@ -81,11 +81,11 @@ export function Overview() {
         </header>
 
         {/* Metrics */}
-        <section className="space-y-4">
-          <h2 className="text-xs font-semibold tracking-[0.25em] text-slate-400 uppercase">
+        <section className="space-y-3 sm:space-y-4">
+          <h2 className="text-[11px] font-semibold tracking-[0.25em] text-slate-400 uppercase">
             System Metrics
           </h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <MetricCard
               title="Total Resumes Parsed"
               value={totalResumes}
@@ -130,11 +130,11 @@ export function Overview() {
         </section>
 
         {/* Core Actions */}
-        <section className="space-y-4">
-          <h2 className="text-xs font-semibold tracking-[0.25em] text-slate-400 uppercase">
+        <section className="space-y-3 sm:space-y-4">
+          <h2 className="text-[11px] font-semibold tracking-[0.25em] text-slate-400 uppercase">
             Core Actions
           </h2>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <ActionCard
               title="Upload & Parse Resumes"
               description="AI-powered parsing with OCR fallback"
@@ -167,13 +167,13 @@ export function Overview() {
         </section>
 
         {/* Recent Activity */}
-        <section className="space-y-4">
-          <h2 className="text-xs font-semibold tracking-[0.25em] text-slate-400 uppercase">
+        <section className="space-y-3 sm:space-y-4">
+          <h2 className="text-[11px] font-semibold tracking-[0.25em] text-slate-400 uppercase">
             Recent Activity
           </h2>
           <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95 shadow-[0_0_30px_rgba(15,23,42,0.9)]">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base text-slate-100">
+              <CardTitle className="text-sm text-slate-100 sm:text-base">
                 Latest parsed resumes
               </CardTitle>
             </CardHeader>

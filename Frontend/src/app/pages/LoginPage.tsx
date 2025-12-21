@@ -16,16 +16,13 @@ export function LoginPage() {
   return (
     <div className="min-h-screen bg-[#020617] text-slate-100">
       <div className="grid min-h-screen grid-cols-1 lg:grid-cols-2">
-
-        {/* LEFT — HERO */}
-        <div className="relative hidden lg:flex flex-col overflow-hidden">
-          {/* base glow */}
+        {/* LEFT — HERO (hidden on mobile) */}
+        <div className="relative hidden flex-col overflow-hidden lg:flex">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(56,189,248,0.18),_transparent_55%)]" />
-          {/* animated ambient glow */}
           <div className="absolute inset-0 animate-pulse bg-[radial-gradient(circle_at_30%_40%,_rgba(45,212,191,0.12),_transparent_60%)]" />
 
           {/* logo */}
-          <div className="relative z-10 px-10 pt-10">
+          <div className="relative z-10 px-8 pt-8 xl:px-10 xl:pt-10">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20">
                 <span className="text-sm font-semibold text-teal-300">ATS</span>
@@ -38,17 +35,16 @@ export function LoginPage() {
           </div>
 
           {/* hero content */}
-          <div className="relative z-10 px-10 mt-32 pb-14">
-            <h2 className="text-4xl font-bold tracking-tight leading-tight">
+          <div className="relative z-10 mt-24 px-8 pb-12 xl:mt-32 xl:px-10 xl:pb-14">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight xl:text-4xl">
               Smarter hiring <br />
               <span className="text-teal-300">powered by intelligence</span>
             </h2>
 
-            {/* accent line */}
             <div className="mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-teal-400 to-cyan-400" />
 
             <p className="mt-5 max-w-md text-sm text-slate-300">
-              Parse resumes, analyze candidates, and run ML-based talent-role
+              Parse resumes, analyze candidates, and run ML-based talent‑role
               matching in a unified ATS built for modern recruiting teams.
             </p>
 
@@ -75,23 +71,22 @@ export function LoginPage() {
         </div>
 
         {/* RIGHT — LOGIN CARD */}
-        <div className="relative flex items-center justify-center px-4">
-            {/* subtle floating glass accent */}
-    <div className="pointer-events-none absolute h-[420px] w-[420px] rounded-full bg-gradient-to-br from-teal-400/15 via-cyan-400/10 to-purple-500/10 blur-3xl" />
+        <div className="relative flex items-center justify-center px-4 py-10 sm:px-6 md:px-10 lg:px-6 lg:py-0">
+          {/* ambient glow */}
+          <div className="pointer-events-none absolute h-[320px] w-[320px] rounded-full bg-gradient-to-br from-teal-400/15 via-cyan-400/10 to-purple-500/10 blur-3xl sm:h-[380px] sm:w-[380px] lg:h-[420px] lg:w-[420px]" />
 
-          <div className="w-full max-w-md">
-            <div className="relative rounded-3xl border border-white/10 bg-white/5 p-8 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl">
-
-              {/* top glass highlight */}
+          <div className="z-10 w-full max-w-md">
+            <div className="relative rounded-3xl border border-white/10 bg-white/5 p-6 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:p-8">
+              {/* top highlight */}
               <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
 
               {/* header */}
-              <div className="mb-8 flex flex-col items-center gap-3 text-center">
+              <div className="mb-6 flex flex-col items-center gap-3 text-center sm:mb-8">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20">
                   <LockKeyhole className="h-6 w-6 text-teal-300" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold">
+                  <h3 className="text-xl font-semibold sm:text-2xl">
                     {mode === "login" ? "Welcome back" : "Create your account"}
                   </h3>
                   <p className="mt-1 text-xs text-slate-400">
@@ -138,13 +133,7 @@ export function LoginPage() {
 
                 <Button
                   type="submit"
-                  className="
-                    mt-3 w-full rounded-xl bg-[#009688] text-white
-                    shadow-[0_0_18px_rgba(0,150,136,0.45)]
-                    hover:bg-[#26A69A]
-                    hover:shadow-[0_0_28px_rgba(0,150,136,0.65)]
-                    transition-all duration-300
-                  "
+                  className="mt-3 w-full rounded-xl bg-[#009688] text-white shadow-[0_0_18px_rgba(0,150,136,0.45)] transition-all duration-300 hover:bg-[#26A69A] hover:shadow-[0_0_28px_rgba(0,150,136,0.65)]"
                 >
                   {mode === "login" ? "Sign in" : "Create account"}
                 </Button>
@@ -179,7 +168,6 @@ export function LoginPage() {
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );

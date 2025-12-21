@@ -93,17 +93,17 @@ export function Repository() {
 
   return (
     <div className="relative min-h-full">
-      {/* glow – same as Overview */}
+      {/* glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(192,132,252,0.25),_transparent_55%)]" />
 
-      <div className="relative mx-auto max-w-6xl space-y-8 px-2 py-6 md:px-6 md:py-8">
+      <div className="relative mx-auto max-w-6xl space-y-6 px-3 py-4 sm:px-4 sm:py-6 md:px-6 md:py-8">
         {/* HEADER */}
         <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
               Candidate repository
             </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-50 md:text-4xl">
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl md:text-4xl">
               Parsed resume directory
             </h1>
             <div className="mt-3 h-1.5 w-20 rounded-full bg-gradient-to-r from-sky-500 via-teal-400 to-emerald-400" />
@@ -127,16 +127,16 @@ export function Repository() {
         </section>
 
         {/* GRID */}
-        <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {filteredCandidates.map((c) => (
             <Card
               key={c.id}
               className="rounded-2xl border border-slate-700/70 bg-[#050716]/95 shadow-[0_0_30px_rgba(15,23,42,0.9)]"
             >
-              <CardContent className="space-y-4 p-6">
-                <div className="flex items-start justify-between gap-4">
+              <CardContent className="space-y-4 px-4 py-4 sm:p-6">
+                <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-start sm:gap-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-50">
+                    <h3 className="text-base font-semibold text-slate-50 sm:text-lg">
                       {c.name}
                     </h3>
                     <div className="mt-1 space-y-1 text-sm text-slate-300">
@@ -151,7 +151,7 @@ export function Repository() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col items-end gap-2">
+                  <div className="flex w-full justify-start sm:w-auto sm:justify-end">
                     <ConfidenceBadge confidence={c.extractionConfidence} />
                   </div>
                 </div>
@@ -172,13 +172,13 @@ export function Repository() {
                   )}
                 </div>
 
-                <div className="flex items-center justify-between border-t border-slate-800 pt-3 text-xs text-slate-400">
+                <div className="flex flex-col gap-3 border-t border-slate-800 pt-3 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4" />
                     {new Date(c.uploadDate).toLocaleDateString()}
                   </div>
 
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <Button
                       size="sm"
                       variant="outline"
@@ -223,7 +223,7 @@ export function Repository() {
           open={!!selectedCandidate}
           onOpenChange={() => setSelectedCandidate(null)}
         >
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border-slate-700 bg-[#050716]/95">
+          <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto rounded-2xl border-slate-700 bg-[#050716]/95">
             {selectedCandidate && (
               <>
                 <DialogHeader>

@@ -58,23 +58,23 @@ export function Comparison() {
 
   return (
     <div className="relative min-h-full">
-      {/* soft glow background (same as Overview) */}
+      {/* soft glow background */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(192,132,252,0.25),_transparent_55%)]" />
 
-      <div className="relative mx-auto max-w-6xl space-y-8 px-2 py-6 md:px-6 md:py-8">
+      <div className="relative mx-auto max-w-6xl space-y-6 px-3 py-4 sm:px-4 sm:py-6 md:px-6 md:py-8">
         {/* Header */}
         <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
               Resume Comparison
             </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-50 md:text-4xl">
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl md:text-4xl">
               Side‑by‑side candidate analysis
             </h1>
             <div className="mt-3 h-1.5 w-20 rounded-full bg-gradient-to-r from-sky-500 via-teal-400 to-emerald-400" />
           </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 text-xs text-slate-400">
+          <div className="inline-flex items-center gap-2 self-start rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 text-[11px] text-slate-400 md:text-xs">
             <GitCompare className="h-4 w-4 text-purple-300" />
             <span>Compare skills and experience deltas</span>
           </div>
@@ -82,13 +82,13 @@ export function Comparison() {
 
         {/* Selection */}
         <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95 shadow-[0_0_30px_rgba(15,23,42,0.9)]">
-          <CardHeader className="pb-4">
-            <CardTitle className="flex items-center gap-2 text-base text-slate-100">
+          <CardHeader className="pb-3 sm:pb-4">
+            <CardTitle className="flex items-center gap-2 text-sm text-slate-100 sm:text-base">
               <Users className="h-5 w-5 text-purple-300" />
               Select candidates
             </CardTitle>
           </CardHeader>
-          <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+          <CardContent className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 md:gap-6">
             <Select onValueChange={setLeftId}>
               <SelectTrigger className="rounded-xl border-slate-600 bg-slate-950/80">
                 <SelectValue placeholder="Select first candidate" />
@@ -116,7 +116,7 @@ export function Comparison() {
             </Select>
 
             <Button
-              className="md:col-span-2 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-indigo-500 shadow-[0_0_30px_rgba(168,85,247,0.7)]"
+              className="rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-indigo-500 shadow-[0_0_30px_rgba(168,85,247,0.7)] md:col-span-2"
               size="lg"
               onClick={runComparison}
               disabled={!leftId || !rightId || loading}
@@ -131,20 +131,20 @@ export function Comparison() {
           <div className="space-y-6">
             {/* Names */}
             <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95">
-              <CardContent className="grid grid-cols-1 gap-6 px-6 py-5 md:grid-cols-2">
+              <CardContent className="grid grid-cols-1 gap-4 px-4 py-4 sm:px-6 sm:py-5 md:grid-cols-2">
                 <div className="rounded-2xl bg-slate-900/80 p-4">
-                  <p className="text-xs font-semibold tracking-[0.25em] text-slate-400 uppercase">
+                  <p className="text-[11px] font-semibold tracking-[0.25em] text-slate-400 uppercase">
                     Candidate A
                   </p>
-                  <h3 className="mt-2 text-xl font-semibold text-slate-50">
+                  <h3 className="mt-2 text-lg font-semibold text-slate-50 sm:text-xl">
                     {result.left_candidate_name || "Candidate A"}
                   </h3>
                 </div>
                 <div className="rounded-2xl bg-slate-900/80 p-4">
-                  <p className="text-xs font-semibold tracking-[0.25em] text-slate-400 uppercase">
+                  <p className="text-[11px] font-semibold tracking-[0.25em] text-slate-400 uppercase">
                     Candidate B
                   </p>
-                  <h3 className="mt-2 text-xl font-semibold text-slate-50">
+                  <h3 className="mt-2 text-lg font-semibold text-slate-50 sm:text-xl">
                     {result.right_candidate_name || "Candidate B"}
                   </h3>
                 </div>
@@ -153,8 +153,8 @@ export function Comparison() {
 
             {/* Common Skills */}
             <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95 shadow-[0_0_30px_rgba(15,23,42,0.9)]">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base text-slate-100">
+              <CardHeader className="pb-3 sm:pb-4">
+                <CardTitle className="flex items-center gap-2 text-sm text-slate-100 sm:text-base">
                   <CheckCircle className="h-5 w-5 text-emerald-400" />
                   Common skills ({result.common_skills.length})
                 </CardTitle>
@@ -181,8 +181,8 @@ export function Comparison() {
             {/* Unique Skills */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-base text-slate-100">
+                <CardHeader className="pb-3 sm:pb-4">
+                  <CardTitle className="flex items-center gap-2 text-sm text-slate-100 sm:text-base">
                     <AlertCircle className="h-5 w-5 text-blue-400" />
                     Left only skills
                   </CardTitle>
@@ -205,8 +205,8 @@ export function Comparison() {
               </Card>
 
               <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-base text-slate-100">
+                <CardHeader className="pb-3 sm:pb-4">
+                  <CardTitle className="flex items-center gap-2 text-sm text-slate-100 sm:text-base">
                     <AlertCircle className="h-5 w-5 text-blue-400" />
                     Right only skills
                   </CardTitle>
@@ -232,8 +232,8 @@ export function Comparison() {
             {/* Experience */}
             {typeof result.experience_diff === "number" && (
               <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95">
-                <CardHeader>
-                  <CardTitle className="text-base text-slate-100">
+                <CardHeader className="pb-3 sm:pb-4">
+                  <CardTitle className="text-sm text-slate-100 sm:text-base">
                     Experience difference
                   </CardTitle>
                 </CardHeader>
@@ -253,9 +253,9 @@ export function Comparison() {
         {/* Empty state */}
         {!result && (
           <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95">
-            <CardContent className="p-12 text-center">
-              <GitCompare className="mx-auto mb-4 h-16 w-16 text-slate-500" />
-              <h3 className="mb-2 text-xl font-semibold text-slate-50">
+            <CardContent className="px-6 py-10 text-center sm:px-10 sm:py-12">
+              <GitCompare className="mx-auto mb-4 h-14 w-14 text-slate-500 sm:h-16 sm:w-16" />
+              <h3 className="mb-2 text-lg font-semibold text-slate-50 sm:text-xl">
                 Select two resumes to compare
               </h3>
               <p className="text-sm text-slate-400">
