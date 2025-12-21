@@ -66,36 +66,8 @@ Database:
 SQLite
 
 
-resume-matcher/
-│
-├── frontend/
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── components/
-│   │   │   ├── pages/
-│   │   │   └── App.tsx
-│   │   ├── services/
-│   │   └── styles/
-│   ├── index.html
-│   └── main.tsx
-│
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── routes/
-│   │   ├── services/
-│   │   └── models.py
-│   ├── requirements.txt
-│   └── venv/
-│
-└── README.md
-
-
-
-Setup Instructions
-
-Backend Setup
-
+Setup Instructions:
+Backend Setup:
 cd backend
 python -m venv venv
 venv\Scripts\activate   # Windows
