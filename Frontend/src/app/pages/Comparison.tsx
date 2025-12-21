@@ -58,7 +58,7 @@ export function Comparison() {
 
   return (
     <div className="relative min-h-full">
-      {/* glow – same as Overview */}
+      {/* soft glow background (same as Overview) */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(192,132,252,0.25),_transparent_55%)]" />
 
       <div className="relative mx-auto max-w-6xl space-y-8 px-2 py-6 md:px-6 md:py-8">
