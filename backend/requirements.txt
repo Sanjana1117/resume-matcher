@@ -7,5 +7,6 @@ pdfplumber
 pytesseract
 pdf2image
 python-multipart
+python-docx
 sqlmodel
 sqlalchemy
