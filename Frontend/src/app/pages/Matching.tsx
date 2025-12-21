@@ -86,13 +86,13 @@ export function Matching() {
             <div className="flex flex-col items-start gap-3 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
               <p>{jobDescription.length} characters</p>
               <Button
-                size="lg"
-                onClick={performMatching}
-                disabled={!jobDescription.trim() || isMatching}
-                className="w-full rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 shadow-[0_0_30px_rgba(56,189,248,0.75)] md:w-auto"
-              >
-                {isMatching ? "Matching..." : "Match candidates"}
-              </Button>
+              size="lg"
+              onClick={performMatching}
+              disabled={!jobDescription.trim() || isMatching}
+              className="w-full md:w-auto rounded-xl bg-[#009688] text-white shadow-[0_0_18px_rgba(0,150,136,0.45)] transition-all duration-300 hover:bg-[#26A69A] hover:shadow-[0_0_28px_rgba(0,150,136,0.65)]"
+            >
+              {isMatching ? "Matching..." : "Match candidates"}
+            </Button>
             </div>
           </CardContent>
         </Card>

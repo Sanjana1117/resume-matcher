@@ -132,10 +132,10 @@ export function Upload() {
         </header>
 
         {/* Upload Area */}
-        <Card className="rounded-2xl border border-purple-900/90 bg-[#050716]/95 shadow-[0_0_40px_rgba(192,132,252,0.35)]">
+        <Card className="rounded-2xl border border-slate-800/80 bg-[#050716]/95 shadow-[0_0_30px_rgba(15,23,42,0.9)]">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-sm text-slate-100 sm:text-base">
-              <UploadIcon className="h-5 w-5 text-rose-300" />
+              <UploadIcon className="h-5 w-5 text-teal-300" />
               Upload documents
             </CardTitle>
           </CardHeader>
@@ -143,8 +143,8 @@ export function Upload() {
             <div
               className={`relative rounded-2xl border-2 border-dashed p-6 text-center transition-colors sm:p-8 lg:p-10 ${
                 isDragging
-                  ? "border-rose-400 bg-rose-500/10"
-                  : "border-slate-700 bg-slate-950/70 hover:border-rose-400/70"
+                  ? "border-[#26A69A] bg-[#009688]/10"
+                  : "border-slate-700 bg-slate-950/70 hover:border-[#26A69A]"
               }`}
               onDragOver={(e) => {
                 e.preventDefault();
@@ -169,7 +169,7 @@ export function Upload() {
               />
               <Button
                 size="lg"
-                className="rounded-xl bg-gradient-to-r from-rose-500 via-fuchsia-500 to-purple-500 shadow-[0_0_28px_rgba(244,63,94,0.6)]"
+                className="rounded-xl bg-[#009688] text-white shadow-[0_0_18px_rgba(0,150,136,0.45)] transition-all duration-300 hover:bg-[#26A69A] hover:shadow-[0_0_28px_rgba(0,150,136,0.65)]"
               >
                 <FileText className="mr-2 h-5 w-5" />
                 Select PDF/DOCX files
@@ -260,7 +260,7 @@ export function Upload() {
                               {file.candidate.ocrUsed && (
                                 <Badge
                                   variant="outline"
-                                  className="border-purple-400/50 bg-purple-500/10 text-[11px] uppercase tracking-wide text-purple-300"
+                                  className="border-teal-300/60 bg-teal-500/10 text-[11px] uppercase tracking-wide text-teal-200"
                                 >
                                   OCR used
                                 </Badge>

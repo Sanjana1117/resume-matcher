@@ -160,7 +160,8 @@ export function Repository() {
                   {c.skills.slice(0, 6).map((s) => (
                     <Badge
                       key={s}
-                      className="rounded-full bg-slate-900 text-[11px] text-slate-100"
+                      variant="outline"
+                      className="border-emerald-400/40 bg-emerald-500/10 text-[11px] font-medium uppercase tracking-wide text-emerald-300"
                     >
                       {s}
                     </Badge>
@@ -314,7 +315,7 @@ export function Repository() {
 
                 <Button
                   onClick={saveEdits}
-                  className="mt-2 w-full rounded-xl bg-gradient-to-r from-fuchsia-500 via-purple-500 to-indigo-500 shadow-[0_0_24px_rgba(168,85,247,0.7)]"
+                  className="mt-2 w-full rounded-xl bg-[#009688] text-white shadow-[0_0_18px_rgba(0,150,136,0.45)] transition-all duration-300 hover:bg-[#26A69A] hover:shadow-[0_0_28px_rgba(0,150,136,0.65)]"
                 >
                   Save changes
                 </Button>

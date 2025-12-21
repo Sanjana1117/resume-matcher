@@ -58,7 +58,6 @@ export function Comparison() {
 
   return (
     <div className="relative min-h-full">
-      {/* soft glow background */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(192,132,252,0.25),_transparent_55%)]" />
 
       <div className="relative mx-auto max-w-6xl space-y-6 px-3 py-4 sm:px-4 sm:py-6 md:px-6 md:py-8">
@@ -71,11 +70,11 @@ export function Comparison() {
             <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl md:text-4xl">
               Side‑by‑side candidate analysis
             </h1>
-            <div className="mt-3 h-1.5 w-20 rounded-full bg-gradient-to-r from-sky-500 via-teal-400 to-emerald-400" />
+            <div className="mt-3 h-1.5 w-20 rounded-full bg-[#009688]" />
           </div>
 
           <div className="inline-flex items-center gap-2 self-start rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 text-[11px] text-slate-400 md:text-xs">
-            <GitCompare className="h-4 w-4 text-purple-300" />
+            <GitCompare className="h-4 w-4 text-teal-300" />
             <span>Compare skills and experience deltas</span>
           </div>
         </header>
@@ -84,7 +83,7 @@ export function Comparison() {
         <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95 shadow-[0_0_30px_rgba(15,23,42,0.9)]">
           <CardHeader className="pb-3 sm:pb-4">
             <CardTitle className="flex items-center gap-2 text-sm text-slate-100 sm:text-base">
-              <Users className="h-5 w-5 text-purple-300" />
+              <Users className="h-5 w-5 text-teal-300" />
               Select candidates
             </CardTitle>
           </CardHeader>
@@ -116,7 +115,7 @@ export function Comparison() {
             </Select>
 
             <Button
-              className="rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-indigo-500 shadow-[0_0_30px_rgba(168,85,247,0.7)] md:col-span-2"
+              className="rounded-xl md:col-span-2 w-full md:w-auto bg-[#009688] text-white shadow-[0_0_18px_rgba(0,150,136,0.45)] transition-all duration-300 hover:bg-[#26A69A] hover:shadow-[0_0_28px_rgba(0,150,136,0.65)]"
               size="lg"
               onClick={runComparison}
               disabled={!leftId || !rightId || loading}
@@ -180,10 +179,11 @@ export function Comparison() {
 
             {/* Unique Skills */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {/* Left only */}
               <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95">
                 <CardHeader className="pb-3 sm:pb-4">
                   <CardTitle className="flex items-center gap-2 text-sm text-slate-100 sm:text-base">
-                    <AlertCircle className="h-5 w-5 text-blue-400" />
+                    <AlertCircle className="h-5 w-5 text-sky-300" />
                     Left only skills
                   </CardTitle>
                 </CardHeader>
@@ -192,8 +192,8 @@ export function Comparison() {
                     result.left_only_skills.map((skill) => (
                       <Badge
                         key={skill}
-                        variant="secondary"
-                        className="rounded-full bg-slate-800 text-[11px]"
+                        variant="outline"
+                        className="border-amber-400/40 bg-amber-500/10 text-[11px] font-medium uppercase tracking-wide text-amber-200"
                       >
                         {skill}
                       </Badge>
@@ -204,10 +204,11 @@ export function Comparison() {
                 </CardContent>
               </Card>
 
+              {/* Right only */}
               <Card className="rounded-2xl border border-slate-700/70 bg-[#050716]/95">
                 <CardHeader className="pb-3 sm:pb-4">
                   <CardTitle className="flex items-center gap-2 text-sm text-slate-100 sm:text-base">
-                    <AlertCircle className="h-5 w-5 text-blue-400" />
+                    <AlertCircle className="h-5 w-5 text-sky-300" />
                     Right only skills
                   </CardTitle>
                 </CardHeader>
@@ -216,8 +217,8 @@ export function Comparison() {
                     result.right_only_skills.map((skill) => (
                       <Badge
                         key={skill}
-                        variant="secondary"
-                        className="rounded-full bg-slate-800 text-[11px]"
+                        variant="outline"
+                        className="border-sky-400/40 bg-sky-500/10 text-[11px] font-medium uppercase tracking-wide text-sky-200"
                       >
                         {skill}
                       </Badge>
@@ -240,7 +241,7 @@ export function Comparison() {
                 <CardContent>
                   <p className="text-sm text-slate-300">
                     Difference in total experience:
-                    <span className="ml-2 font-semibold text-purple-300">
+                    <span className="ml-2 font-semibold text-teal-300">
                       {Math.abs(result.experience_diff)} years
                     </span>
                   </p>
