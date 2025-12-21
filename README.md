@@ -83,6 +83,10 @@ npm run dev
 
 Frontend will run at: http://localhost:5173
 
+Tools used:
+Tesseract OCR
+Poppler
+
 Resume Upload Flow:
 Upload PDF or DOCX resume
 Backend:
