@@ -1,23 +1,48 @@
 #Import BaseModel
-from typing import List, Optional
 from pydantic import BaseModel
+from sqlmodel import SQLModel, Field
+from typing import List, Optional
+from sqlalchemy import Column, JSON
 
-#Resume schema
-class Resume(BaseModel):
-    id: str
+class Resume(SQLModel, table=True):
+    id: str = Field(primary_key=True)
     name: Optional[str] = None
     email: Optional[str] = None
     phone: Optional[str] = None
-    skills: List[str] = []
+
+    skills: List[str] = Field(
+        default_factory=list,
+        sa_column=Column(JSON)
+    )
+
+    education: List[str] = Field(
+        default_factory=list,
+        sa_column=Column(JSON)
+    )
+    
     total_experience: Optional[float] = None
-    education: List[str] = []
     raw_text: Optional[str] = None
     manually_corrected: bool = False
+
+class ResumeResponse(BaseModel):
+    id: str
+    name: Optional[str]
+    email: Optional[str]
+    phone: Optional[str]
+    skills: List[str]
+    total_experience: Optional[float]
+    education: List[str]
+    raw_text: Optional[str]
+
+    class Config:
+        from_attributes = True
+
 
 #Response after upload
 class UploadResponse(BaseModel):
     message: str
-    resume: Resume
+    resume: ResumeResponse
+    confidence: dict
 
 #Job description input
 class JobDescription(BaseModel):

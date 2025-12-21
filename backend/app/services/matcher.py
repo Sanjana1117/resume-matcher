@@ -1,17 +1,35 @@
 # backend/app/services/matcher.py
 
-from typing import List, Optional
+from typing import List
+import math
 from sentence_transformers import SentenceTransformer, util
 
-from ..models import Resume, MatchResult
+from ..models import Resume, MatchResult, ResumeComparisonResult
 from app.services.parser import KNOWN_SKILLS
-from app.models import Resume, ResumeComparisonResult
 
 # Load embedding model once
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
 
+# -----------------------------
+# Helpers
+# -----------------------------
+
+def safe_float(value: float) -> float:
+    """
+    Convert NaN / Inf / None to 0.0 safely
+    """
+    if value is None:
+        return 0.0
+    if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
+        return 0.0
+    return float(value)
+
+
 def build_resume_text(resume: Resume) -> str:
+    """
+    Build a non-empty text representation of a resume
+    """
     parts = []
 
     if resume.name:
@@ -21,22 +39,27 @@ def build_resume_text(resume: Resume) -> str:
         parts.append("Skills: " + ", ".join(resume.skills))
 
     if resume.education:
-        parts.append("Education: " + ", ".join(resume.education))
+        parts.append("Education: " + " ".join(resume.education))
 
     if resume.raw_text:
         parts.append(resume.raw_text)
 
-    return "\n".join(parts)
+    text = "\n".join(parts).strip()
+
+    # 🚨 VERY IMPORTANT: avoid empty embeddings
+    return text if text else "empty resume"
 
 
-# ---------- SKILL-BASED EXPLANATION ----------
+# -----------------------------
+# Skill-based explanation
+# -----------------------------
 
 def extract_skills_from_jd(job_text: str) -> list[str]:
     job_text = job_text.lower()
     skills = []
 
     for skill in KNOWN_SKILLS:
-        if skill in job_text:
+        if skill.lower() in job_text:
             skills.append(skill.title())
 
     return sorted(set(skills))
@@ -58,8 +81,12 @@ def explain_skill_match(resume_skills: list[str], jd_skills: list[str]):
         "missing_skills": sorted(missing),
         "extra_skills": sorted(extra),
     }
-    
-    
+
+
+# -----------------------------
+# Resume comparison
+# -----------------------------
+
 def compare_resumes(left: Resume, right: Resume) -> ResumeComparisonResult:
     left_skills = set(s.lower() for s in (left.skills or []))
     right_skills = set(s.lower() for s in (right.skills or []))
@@ -83,18 +110,32 @@ def compare_resumes(left: Resume, right: Resume) -> ResumeComparisonResult:
         experience_diff=exp_diff,
     )
 
-# ---------- MAIN MATCH FUNCTION ----------
 
-def compute_similarity(job: str, resumes: List[Resume]) -> List[MatchResult]:
+# --------------------
+# MAIN MATCH FUNCTION 
+# --------------------
+
+def compute_similarity(job, resumes: List[Resume]) -> List[MatchResult]:
     if not resumes:
         return []
 
-    # JD processing
-    jd_text = job
+    # ✅ FIX: job may be dict or string
+    if isinstance(job, dict):
+        jd_text = job.get("description", "")
+    else:
+        jd_text = str(job)
+
+    jd_text = jd_text.strip()
+
+    # 🚨 Handle short / empty JD safely
+    if len(jd_text) < 15:
+        jd_text = jd_text + " software developer engineering skills experience"
+
     jd_skills = extract_skills_from_jd(jd_text)
 
     # Embeddings
     jd_embedding = model.encode(jd_text, convert_to_tensor=True)
+
     resume_texts = [build_resume_text(r) for r in resumes]
     resume_embeddings = model.encode(resume_texts, convert_to_tensor=True)
 
@@ -103,14 +144,21 @@ def compute_similarity(job: str, resumes: List[Resume]) -> List[MatchResult]:
     results: List[MatchResult] = []
 
     for idx, resume in enumerate(resumes):
-        semantic_score = float(similarity_scores[idx]) * 100
+        raw_score = similarity_scores[idx].item()
+
+        # ✅ HARD NaN protection
+        if raw_score != raw_score or raw_score is None:
+            raw_score = 0.0
+
+        semantic_score = int(round(raw_score * 100))
+
         explanation = explain_skill_match(resume.skills or [], jd_skills)
 
         results.append(
             MatchResult(
                 resume_id=resume.id,
-                candidate_name=resume.name,
-                match_score=int(semantic_score),
+                candidate_name=resume.name or "Unknown",
+                match_score=semantic_score,
                 matched_skills=explanation["matched_skills"],
                 missing_skills=explanation["missing_skills"],
                 extra_skills=explanation["extra_skills"],
