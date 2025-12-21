@@ -2,13 +2,12 @@
 
 from typing import List
 import math
-from sentence_transformers import SentenceTransformer, util
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 from ..models import Resume, MatchResult, ResumeComparisonResult
 from app.services.parser import KNOWN_SKILLS
-
-# Load embedding model once
-model = SentenceTransformer("all-MiniLM-L6-v2")
 
 
 # -----------------------------
@@ -16,9 +15,6 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 # -----------------------------
 
 def safe_float(value: float) -> float:
-    """
-    Convert NaN / Inf / None to 0.0 safely
-    """
     if value is None:
         return 0.0
     if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
@@ -27,9 +23,6 @@ def safe_float(value: float) -> float:
 
 
 def build_resume_text(resume: Resume) -> str:
-    """
-    Build a non-empty text representation of a resume
-    """
     parts = []
 
     if resume.name:
@@ -45,8 +38,6 @@ def build_resume_text(resume: Resume) -> str:
         parts.append(resume.raw_text)
 
     text = "\n".join(parts).strip()
-
-    # 🚨 VERY IMPORTANT: avoid empty embeddings
     return text if text else "empty resume"
 
 
@@ -112,14 +103,14 @@ def compare_resumes(left: Resume, right: Resume) -> ResumeComparisonResult:
 
 
 # --------------------
-# MAIN MATCH FUNCTION 
+# MAIN MATCH FUNCTION
 # --------------------
 
 def compute_similarity(job, resumes: List[Resume]) -> List[MatchResult]:
     if not resumes:
         return []
 
-    # ✅ FIX: job may be dict or string
+    # JD text
     if isinstance(job, dict):
         jd_text = job.get("description", "")
     else:
@@ -127,29 +118,31 @@ def compute_similarity(job, resumes: List[Resume]) -> List[MatchResult]:
 
     jd_text = jd_text.strip()
 
-    # 🚨 Handle short / empty JD safely
     if len(jd_text) < 15:
-        jd_text = jd_text + " software developer engineering skills experience"
+        jd_text += " software developer engineering skills experience"
 
     jd_skills = extract_skills_from_jd(jd_text)
 
-    # Embeddings
-    jd_embedding = model.encode(jd_text, convert_to_tensor=True)
-
     resume_texts = [build_resume_text(r) for r in resumes]
-    resume_embeddings = model.encode(resume_texts, convert_to_tensor=True)
 
-    similarity_scores = util.cos_sim(jd_embedding, resume_embeddings)[0]
+    # TF-IDF (LIGHTWEIGHT & SAFE)
+    vectorizer = TfidfVectorizer(
+        stop_words="english",
+        max_features=3000
+    )
+
+    corpus = [jd_text] + resume_texts
+    tfidf_matrix = vectorizer.fit_transform(corpus)
+
+    jd_vector = tfidf_matrix[0:1]
+    resume_vectors = tfidf_matrix[1:]
+
+    similarity_scores = cosine_similarity(jd_vector, resume_vectors)[0]
 
     results: List[MatchResult] = []
 
     for idx, resume in enumerate(resumes):
-        raw_score = similarity_scores[idx].item()
-
-        # ✅ HARD NaN protection
-        if raw_score != raw_score or raw_score is None:
-            raw_score = 0.0
-
+        raw_score = safe_float(similarity_scores[idx])
         semantic_score = int(round(raw_score * 100))
 
         explanation = explain_skill_match(resume.skills or [], jd_skills)
