@@ -41,10 +41,19 @@ app = FastAPI(
     ),
 )
 
-# Allow frontend (React / Streamlit) to call the API
+# -----------------------------
+# CORS configuration
+# -----------------------------
+
+origins = [
+    "https://resume-matcher-jade.vercel.app",  # Vercel frontend
+    "http://localhost:5173",                   # Vite dev (if you use it)
+    "http://localhost:3000",                   # React dev (optional)
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # demo only
+    allow_origins=origins,        # use explicit origins instead of "*"
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
