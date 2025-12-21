@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+sqlmodel
+sqlalchemy
+pdfplumber
+pytesseract
+pdf2image
+Pillow
+python-docx
+sentence-transformers
+torch
+numpy
+scikit-learn
+python-multipart
+pydantic
+typing-extensions
+starlette
